@@ -586,6 +586,10 @@ class Interp
     variables.set("Int", Int);
     variables.set("String", String);
 
+    #if dde
+    deepend.system.PolymodHandler.getDefaultVariables(variables);
+    #end
+
     if (defaultVariables == null)
     {
       defaultVariables = variables.copy();
