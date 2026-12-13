@@ -758,25 +758,6 @@ class LimeModLibrary extends LimeAssetLibrary
 
   public override function loadAudioBuffer(id:String)
   {
-    var symbol = new IdAndLibrary(id, this);
-    if (p.check(symbol.modId))
-    {
-      if (pathGroups.exists(p.file(symbol.modId)))
-      {
-        return AudioBuffer.loadFromFiles(pathGroups.get(p.file(symbol.modId)));
-      }
-      else
-      {
-        return AudioBuffer.loadFromFile(getPath(p.file(symbol.modId)));
-      }
-    }
-    else if (hasFallback)
-    {
-      var localePath = p.fileLocale(id);
-      if (fallback.exists(localePath, null)) return fallback.loadAudioBuffer(localePath);
-      else
-        return fallback.loadAudioBuffer(id);
-    }
     return AudioBuffer.loadFromFile('');
   }
 
